@@ -12,7 +12,9 @@ SWES needs a reliable assistant to identify and qualify prospective industrial c
 - [x] Maximum steps and retry limits.
 - [x] Web interface with execution/validation traces.
 - [x] Unit tests and documented examples.
-- [ ] GitHub URL — submit after the repository is created and source uploaded.
-- [ ] Hosted web application URL — submit after deployment and verification.
+- [x] GitHub URL — https://github.com/waqadg/swes-sales-assistant (public)
+- [x] Hosted web application URL — https://swes-sales-assistant.streamlit.app/ (public; hosted math, live geocoding and recovery verified).
+
+The public demo uses temporary session-isolated data. Advanced LLM planning and live business search require optional API keys and are not configured for public use.
 
 Deadline: 30 Dec 2026 at 11:59 PM. Viva: 8 Jan 2027 at 2:24–2:36 PM.
