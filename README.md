@@ -1,7 +1,9 @@
 # SWES AI-Based Sales & Business Development Assistant
 **Custom ReAct & Reflection Engine from Scratch — Project 2**
 
-A separate academic project for SustainWise Eco Solutions (SWES). Uses Python standard library only: no LangGraph, LangChain, agent framework or web framework. The web interface is HTML, CSS and JavaScript served by Python HTTPServer; SQLite stores clients and execution logs.
+A separate academic project for SustainWise Eco Solutions (SWES). The core ReAct and Reflection engines use the Python standard library only: no LangGraph, LangChain or agent framework. The local web interface uses Python HTTPServer with HTML, CSS and JavaScript; the hosted demo uses Streamlit solely as a presentation adapter. SQLite stores clients and execution logs.
+
+**Live academic demo:** https://swes-sales-assistant.streamlit.app/ · **Source:** https://github.com/waqadg/swes-sales-assistant
 
 ## Run on Windows (no paid API required)
 1. Extract the ZIP, install Python 3.11+ if needed, and open the extracted folder in Terminal/PowerShell.
@@ -47,7 +49,7 @@ User request / structured form
 - **Sales:** produce quotation or communication drafts. No external sending/meetings/commitments are performed.
 
 ## GitHub and deployment
-Upload the contents of this folder (including hidden configuration files) to a **new private repository**, e.g. `swes-sales-assistant`, not your existing LangGraph project.
+This project is published in its own public GitHub repository, `swes-sales-assistant`, separate from the existing LangGraph project. The verified hosted demo is on Streamlit Community Cloud. The following Render instructions are an alternative for a private local-data deployment.
 GitHub Actions runs the included tests. Render configuration and Dockerfile are included for a Python-capable host. Use a Web Service (Python or Docker) with start command `python app.py`. Set `HOST=0.0.0.0`, `SWES_PASSWORD` (strong password), and optional API secrets in the hosting dashboard. The browser's Basic Auth username is **swes**. Render chooses PORT automatically. Verify /health and the viva examples after hosting. Do not distribute the password publicly. SQLite needs a persistent volume for durable hosted data; free ephemeral hosts can reset it. Review host pricing and capacity before selecting paid storage.
 
 For production, put the app behind HTTPS and upgrade its authentication, rate limiting, retention and backup policies. The supplied app is a single-operator academic MVP, not a multi-tenant CRM.
@@ -59,7 +61,7 @@ For production, put the app behind HTTPS and upgrade its authentication, rate li
 - Company pitch wording is based on your supplied SWES profile's About Us / mission text; official logo included. Full profile PDF is not bundled or publicly uploaded.
 - CSV import/export (Excel can open/save CSV); native XLSX not implemented. Marketing communications are draft-only; no external messaging or calendar API. Category edits and scoring weights are source-code configuration, not browser-admin settings.
 - Website information retrieves indexed public snippets, not full scraped webpages.
-- Hosting is not a completed deployment until you create the repository, configure host and verify its URL.
+- The public Streamlit deployment has been verified for math, live geocoding and reflection recovery. It uses a temporary session-isolated database; free hosting may sleep or restart.
 
 ## Files
 `app.py`, `swes/engine.py`, `swes/tools.py`, `web/`, `tests/`, `data/sample_clients.csv`, `SUBMISSION.md`, `VIVA.md`, `.env.example`, `render.yaml`, `Dockerfile`, `requirements.txt`.
