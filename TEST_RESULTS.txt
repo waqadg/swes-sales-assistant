@@ -8,3 +8,8 @@ JavaScript syntax: passed (node --check).
 Live Open-Meteo geocoding: successful; Lahore, Pakistan, 31.558, 74.35071. Other city matches were also returned.
 Browser visual/E2E test not run: Chromium executable unavailable in this environment.
 Optional Brave/OpenAI calls use fixture tests for search or are not exercised with real credentials.
+
+Streamlit adapter verification (29 Dec 2026):
+- 29 automated Python tests passed, including session database isolation.
+- Streamlit AppTest checked all eight workspace pages and calculation.
+- Hosted Streamlit browser: math returned 9500, recovery demo normalized tons to tonne and retried successfully (2000 kg), and external Open-Meteo API returned Lahore, Pakistan and other matches. No real OpenAI or Brave credentials were used.
