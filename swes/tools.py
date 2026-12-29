@@ -11,10 +11,23 @@ import sqlite3
 import urllib.request
 import urllib.parse
 from datetime import datetime, timezone
+from contextvars import ContextVar
+from contextlib import contextmanager
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DB = Path(os.getenv("SWES_DB", str(ROOT / "data" / "sales.sqlite3")))
+_session_db = ContextVar("swes_session_db", default=None)
+
+@contextmanager
+def use_database(path):
+    """Isolate an individual hosted UI session without modifying global DB state."""
+    token = _session_db.set(Path(path))
+    try:
+        yield
+    finally:
+        _session_db.reset(token)
+
 CATEGORIES = {
     "Used oil": ("Industrial residues", "Potentially hazardous"),
     "Chemical waste": ("Industrial residues", "Potentially hazardous"),
@@ -109,8 +122,9 @@ def score(quantity_kg=None, margin_pct=None, distance_km=None, contact=False, re
     priority="Insufficient information" if known<2 or not verified else ("High" if total>=70 else "Medium" if total>=45 else "Low")
     return {"score":total,"priority":priority,"factors":factors,"note":"Configurable heuristic; no guarantee of conversion."}
 def db():
-    DB.parent.mkdir(parents=True,exist_ok=True)
-    c=sqlite3.connect(DB,timeout=10); c.row_factory=sqlite3.Row
+    path = _session_db.get() or DB
+    path.parent.mkdir(parents=True,exist_ok=True)
+    c=sqlite3.connect(path,timeout=10); c.row_factory=sqlite3.Row
     c.execute("CREATE TABLE IF NOT EXISTS clients(id INTEGER PRIMARY KEY, name TEXT NOT NULL, industry TEXT, location TEXT, website TEXT, contact TEXT, waste TEXT, evidence TEXT, status TEXT, created TEXT)")
     c.execute("CREATE TABLE IF NOT EXISTS runs(id INTEGER PRIMARY KEY, created TEXT, request TEXT, result TEXT)")
     return c
