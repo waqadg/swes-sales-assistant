@@ -1,0 +1,2 @@
+# Core and web server: Python 3.11+ standard library only.
+# No agent or web framework required.
