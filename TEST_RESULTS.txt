@@ -1,0 +1,10 @@
+SWES verification
+Python unit and HTTP integration tests:
+----------------------------------------------------------------------
+Ran 28 tests in 2.602s
+
+OK
+JavaScript syntax: passed (node --check).
+Live Open-Meteo geocoding: successful; Lahore, Pakistan, 31.558, 74.35071. Other city matches were also returned.
+Browser visual/E2E test not run: Chromium executable unavailable in this environment.
+Optional Brave/OpenAI calls use fixture tests for search or are not exercised with real credentials.
