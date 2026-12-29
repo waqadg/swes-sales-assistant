@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: swes-sales-assistant
+    runtime: python
+    plan: free
+    healthCheckPath: /health
+    buildCommand: python -m compileall -q swes
+    startCommand: python app.py
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: SWES_PASSWORD
+        generateValue: true
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: BRAVE_API_KEY
+        sync: false
