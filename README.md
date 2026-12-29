@@ -63,3 +63,9 @@ For production, put the app behind HTTPS and upgrade its authentication, rate li
 
 ## Files
 `app.py`, `swes/engine.py`, `swes/tools.py`, `web/`, `tests/`, `data/sample_clients.csv`, `SUBMISSION.md`, `VIVA.md`, `.env.example`, `render.yaml`, `Dockerfile`, `requirements.txt`.
+
+## Streamlit community cloud deployment
+The alternate `streamlit_app.py` presentation adapter uses the same custom Python engine and business tools; Streamlit is only the UI, not an agent framework.
+Run `pip install -r requirements.txt` and `streamlit run streamlit_app.py`. Deploy from branch `main`, entry point `streamlit_app.py`.
+Each hosted session has an isolated temporary SQLite database and run history, rather than exposing a shared client database. Export session records before closing or restarting. Use synthetic or non-confidential demonstration data.
+Optional live LLM and business search keys must only be set securely in a restricted deployment. The free keyless live geocoding demo remains available.
