@@ -1,2 +1,5 @@
 # Core and web server: Python 3.11+ standard library only.
 # No agent or web framework required.
+
+# Optional presentation adapter for Streamlit Community Cloud.
+streamlit>=1.41,<2
